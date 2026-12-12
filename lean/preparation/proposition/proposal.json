@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ be a finite nonabelian group with center $Z(G)$.",
+      "id": "finite-nonabelian-domain",
+      "lean_fragment": "  exact ∀ (G : Type) [Group G] [Fintype G],\n    (∃ a b : G, a * b ≠ b * a) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its commuting graph $\\Gamma_c(G)$ has vertex set $V=G\\setminus Z(G)$.",
+      "id": "individual-noncentral-vertices",
+      "lean_fragment": "abbrev wishpoolNoncentralVertex (G : Type) [Group G] :=\n  {x : G // x ∉ Subgroup.center G}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Two distinct vertices $x,y$ are adjacent exactly when $xy=yx$. Write $N(x)$ for the neighbor set of $x$ and $n=|V|$.",
+      "id": "commuting-adjacency",
+      "lean_fragment": "def wishpoolCommutingGraph (G : Type) [Group G] :\n    SimpleGraph (wishpoolNoncentralVertex G) where\n  Adj x y := x ≠ y ∧ x.val * y.val = y.val * x.val\n  symm := ⟨by\n    intro x y h\n    exact ⟨h.1.symm, h.2.symm⟩⟩\n  loopless := ⟨by\n    intro x h\n    exact h.1 rfl⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $C$ be the real symmetric matrix indexed by $V$ with $C_{xx}=0$ and $C_{xy}=|N(x)\\cap N(y)|$ for $x\\ne y$.",
+      "id": "common-neighborhood-matrix",
+      "lean_fragment": "noncomputable def wishpoolCNMatrix {V : Type} [Fintype V] (g : SimpleGraph V) :\n    Matrix V V ℝ := by\n  classical\n  exact fun i j => if i = j then 0 else\n    ((Finset.univ.filter (fun k => k ≠ i ∧ k ≠ j ∧ g.Adj i k ∧ g.Adj j k)).card : ℝ)\n\nprivate theorem wishpoolCNMatrixIsHermitian {V : Type} [Fintype V] (g : SimpleGraph V) :\n    (wishpoolCNMatrix g).IsHermitian := by\n  classical\n  apply Matrix.IsHermitian.ext\n  intro i j\n  simp [wishpoolCNMatrix, eq_comm, and_comm, and_left_comm]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\lambda_1,\\ldots,\\lambda_n$ be the eigenvalues of $C$, counted with algebraic multiplicity, and let $E_{\\mathrm{CN}}$ denote common-neighborhood energy.",
+      "id": "spectral-energy",
+      "lean_fragment": "noncomputable def wishpoolCNEnergy {V : Type} [Fintype V] (g : SimpleGraph V) : ℝ := by\n  classical\n  let spectrum : Multiset ℝ := Finset.univ.val.map\n    (RCLike.ofReal ∘ (wishpoolCNMatrixIsHermitian g).eigenvalues)\n  exact (spectrum.map abs).sum",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture asserts that for every such $G$, the common-neighborhood energy of its commuting graph is at most that of the complete graph $K_n$ on the same number of vertices.\n$$\nE_{\\mathrm{CN}}(\\Gamma_c(G))=\\sum_{i=1}^{n}|\\lambda_i|\n\\le E_{\\mathrm{CN}}(K_n)=2(n-1)(n-2).\n$$",
+      "id": "complete-graph-upper-bound",
+      "lean_fragment": "      wishpoolCNEnergy (wishpoolCommutingGraph G) ≤\n        2 * ((Fintype.card (wishpoolNoncentralVertex G) : ℝ) - 1) *\n          ((Fintype.card (wishpoolNoncentralVertex G) : ℝ) - 2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-52bca4776a48949af493524bdec19b46a408e922",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses this bound using individual noncentral elements as vertices. The energy sums the absolute eigenvalues of the real common neighborhood matrix with zero diagonal and retains their multiplicities.",
+      "credit": "Rajat Kanti Nath, Walaa Nabil Taha Fasfous, Kinkar Chandra Das, and Yilun Shang posed the conjecture. Alwardi, Soner, and Gutman computed the complete graph benchmark. Jannat, Nath, and Das gave the general edge count estimate. The fixed Trureturing declaration proves the full conjecture.",
+      "motivation": "The article asks whether the commuting graph of every finite nonabelian group has common neighborhood energy at most that of the complete graph on the same number of vertices.",
+      "statement": "Let $G$ be a finite nonabelian group with center $Z(G)$. Its commuting graph $\\Gamma_c(G)$ has vertex set $V=G\\setminus Z(G)$. Two distinct vertices $x,y$ are adjacent exactly when $xy=yx$. Write $N(x)$ for the neighbor set of $x$ and $n=|V|$.\n\nLet $C$ be the real symmetric matrix indexed by $V$ with $C_{xx}=0$ and $C_{xy}=|N(x)\\cap N(y)|$ for $x\\ne y$. Let $\\lambda_1,\\ldots,\\lambda_n$ be the eigenvalues of $C$, counted with algebraic multiplicity, and let $E_{\\mathrm{CN}}$ denote common-neighborhood energy.\n\nThe conjecture asserts that for every such $G$, the common-neighborhood energy of its commuting graph is at most that of the complete graph $K_n$ on the same number of vertices.\n$$\nE_{\\mathrm{CN}}(\\Gamma_c(G))=\\sum_{i=1}^{n}|\\lambda_i|\n\\le E_{\\mathrm{CN}}(K_n)=2(n-1)(n-2).\n$$",
+      "title": "Nath et al.’s Conjecture Two on the common-neighborhood energy of commuting graphs of finite nonabelian groups"
+    },
+    "zh": {
+      "contribution": "这一 Lean 目标以中心之外的单个群元素为顶点，取零对角实共同邻域矩阵的全部特征值，按代数重数累加其绝对值，再与同阶完全图能量比较。",
+      "credit": "Rajat Kanti Nath、Walaa Nabil Taha Fasfous、Kinkar Chandra Das 和 Yilun Shang 提出猜想。Alwardi、Soner 和 Gutman 计算完全图基准。Jannat、Nath 和 Das 给出按边数估计的一般上界。Trureturing 的固定声明证明完整猜想。",
+      "motivation": "原文询问每个有限非阿贝尔群的交换图，其共同邻域能量是否至多等于同阶完全图的共同邻域能量。",
+      "statement": "设 $G$ 为有限非阿贝尔群，$Z(G)$ 为其中心。其交换图 $\\Gamma_c(G)$ 的顶点集为 $V=G\\setminus Z(G)$。两个不同顶点 $x,y$ 相邻当且仅当 $xy=yx$。记 $N(x)$ 为 $x$ 的邻点集，并令 $n=|V|$。\n\n以 $V$ 为指标集定义实对称矩阵 $C$。令 $C_{xx}=0$，且当 $x\\ne y$ 时令 $C_{xy}=|N(x)\\cap N(y)|$。设 $\\lambda_1,\\ldots,\\lambda_n$ 为 $C$ 的全部特征值，按代数重数计入。以 $E_{\\mathrm{CN}}$ 表示共同邻域能量。\n\n猜想断言，对每个这样的 $G$，其交换图的共同邻域能量至多等于同阶完全图 $K_n$ 的共同邻域能量。\n$$\nE_{\\mathrm{CN}}(\\Gamma_c(G))=\\sum_{i=1}^{n}|\\lambda_i|\n\\le E_{\\mathrm{CN}}(K_n)=2(n-1)(n-2).\n$$",
+      "title": "Nath 等人关于有限非阿贝尔群交换图共同邻域能量的猜想二"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-042710-8CCA-CommutingGraphsSatisfyTheCommonNeighborhoodEnergyBound",
+  "review_scope": {
+    "boundary_cases": "Equal vertices have no edge and the matrix diagonal is zero. Repeated eigenvalues retain their multiplicities. The finite nonabelian domain gives at least three noncentral vertices.",
+    "correspondence": {
+      "conclusion": "Every such graph has energy at most that of the complete graph with the same vertex count. Lemma One gives the benchmark as twice the product of the vertex count minus one and the vertex count minus two.",
+      "correspondence": "The frozen definitions realize the graph, matrix and spectrum. The universal implication has the same hypotheses and weak inequality as the source conjecture.",
+      "definitions": "The graph uses distinct commuting noncentral elements. The real common neighborhood matrix has zero diagonal and off diagonal common neighbor counts. Energy sums the absolute eigenvalues with multiplicity.",
+      "hypotheses": "The group is finite and contains a pair of elements that do not commute. Lean expresses both conditions explicitly.",
+      "reviewer": "site-review-iue5W45nXFW8I7Agx4lXgACXAWegzsTXp9hdJiAgIJ0",
+      "scope": "The target states all of Conjecture Two. Conjectures One and Three ask independent questions about planar or toroidal graphs and disjoint unions of cliques, respectively.",
+      "source_statement": "Conjecture Two is stated on printed page eleven and inherits the finite nonabelian group domain given in the abstract and introduction."
+    },
+    "dependencies": "The frozen target imports Mathlib. The article provides the complete graph formula in Lemma One. The solution cites the fixed Trureturing theorem and its common neighborhood spectral energy definitions.",
+    "domains": "The group and graph vertex types are finite. The matrix, energy and benchmark are real. The noncentral vertex count is cast to the reals before subtraction.",
+    "nonvacuity": "The symmetric group on three letters is finite and nonabelian and its five nonidentity elements are all outside its trivial center.",
+    "preparer": "site-publication-52bca4776a48949af493524bdec19b46a408e922",
+    "reviewer": "site-review-iue5W45nXFW8I7Agx4lXgACXAWegzsTXp9hdJiAgIJ0",
+    "source_sha256": "7ae24f35f0a6a01f1b9a0b78624b12648e3793bbc5f74e9ac48abdf434317be2",
+    "target_digest": "8cdeb736180c39e3f2ba8eb015640200aa006bdf307f05fd66400ab9d5aca5ff"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Rajat Kanti Nath",
+      "Walaa Nabil Taha Fasfous",
+      "Kinkar Chandra Das",
+      "Yilun Shang"
+    ],
+    "locator": "Section Four, Conjecture Two, printed page eleven",
+    "path": "README.md",
+    "prior_credit": "Nath, Fasfous, Das, and Shang posed the conjecture. Their Lemma One recalls the complete-graph energy computed by Alwardi, Soner, and Gutman. Jannat, Nath, and Das recorded the general edge-count bound. The fixed Trureturing theorem proves the bound for every finite nonabelian group.\nNath、Fasfous、Das 和 Shang 提出猜想。他们在引理一中援引 Alwardi、Soner 和 Gutman 对完全图能量的计算。Jannat、Nath 和 Das 记载了按边数估计的一般上界。Trureturing 的固定版本证明了所有有限非阿贝尔群的上界。",
+    "revision": "52bca4776a48949af493524bdec19b46a408e922",
+    "sha256": "7ae24f35f0a6a01f1b9a0b78624b12648e3793bbc5f74e9ac48abdf434317be2"
+  },
+  "source_digest": "7ae24f35f0a6a01f1b9a0b78624b12648e3793bbc5f74e9ac48abdf434317be2",
+  "sources": {
+    "README.md": {
+      "sha256": "7ae24f35f0a6a01f1b9a0b78624b12648e3793bbc5f74e9ac48abdf434317be2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nabbrev wishpoolNoncentralVertex (G : Type) [Group G] :=\n  {x : G // x ∉ Subgroup.center G}\n\ndef wishpoolCommutingGraph (G : Type) [Group G] :\n    SimpleGraph (wishpoolNoncentralVertex G) where\n  Adj x y := x ≠ y ∧ x.val * y.val = y.val * x.val\n  symm := ⟨by\n    intro x y h\n    exact ⟨h.1.symm, h.2.symm⟩⟩\n  loopless := ⟨by\n    intro x h\n    exact h.1 rfl⟩\n\nnoncomputable def wishpoolCNMatrix {V : Type} [Fintype V] (g : SimpleGraph V) :\n    Matrix V V ℝ := by\n  classical\n  exact fun i j => if i = j then 0 else\n    ((Finset.univ.filter (fun k => k ≠ i ∧ k ≠ j ∧ g.Adj i k ∧ g.Adj j k)).card : ℝ)\n\nprivate theorem wishpoolCNMatrixIsHermitian {V : Type} [Fintype V] (g : SimpleGraph V) :\n    (wishpoolCNMatrix g).IsHermitian := by\n  classical\n  apply Matrix.IsHermitian.ext\n  intro i j\n  simp [wishpoolCNMatrix, eq_comm, and_comm, and_left_comm]\n\nnoncomputable def wishpoolCNEnergy {V : Type} [Fintype V] (g : SimpleGraph V) : ℝ := by\n  classical\n  let spectrum : Multiset ℝ := Finset.univ.val.map\n    (RCLike.ofReal ∘ (wishpoolCNMatrixIsHermitian g).eigenvalues)\n  exact (spectrum.map abs).sum\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact ∀ (G : Type) [Group G] [Fintype G],\n    (∃ a b : G, a * b ≠ b * a) →\n      wishpoolCNEnergy (wishpoolCommutingGraph G) ≤\n        2 * ((Fintype.card (wishpoolNoncentralVertex G) : ℝ) - 1) *\n          ((Fintype.card (wishpoolNoncentralVertex G) : ℝ) - 2)\n",
+    "state": "preparing",
+    "target_digest": "8cdeb736180c39e3f2ba8eb015640200aa006bdf307f05fd66400ab9d5aca5ff"
+  },
+  "target_id": "proposition"
+}
