@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-042710-8CCA-CommutingGraphsSatisfyTheCommonNeighborhoodEnergyBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G$ be a finite nonabelian group with center $Z(G)$. Its commuting graph $\\Gamma_c(G)$ has vertex set $V=G\\setminus Z(G)$. Two distinct vertices $x,y$ are adjacent exactly when $xy=yx$. Write $N(x)$ for the neighbor set of $x$ and $n=|V|$.\n\nLet $C$ be the real symmetric matrix indexed by $V$ with $C_{xx}=0$ and $C_{xy}=|N(x)\\cap N(y)|$ for $x\\ne y$. Let $\\lambda_1,\\ldots,\\lambda_n$ be the eigenvalues of $C$, counted with algebraic multiplicity, and let $E_{\\mathrm{CN}}$ denote common-neighborhood energy.\n\nThe conjecture asserts that for every such $G$, the common-neighborhood energy of its commuting graph is at most that of the complete graph $K_n$ on the same number of vertices.\n$$\nE_{\\mathrm{CN}}(\\Gamma_c(G))=\\sum_{i=1}^{n}|\\lambda_i|\n\\le E_{\\mathrm{CN}}(K_n)=2(n-1)(n-2).\n$$",
+          "title": "Nath et al.’s Conjecture Two on the common-neighborhood energy of commuting graphs of finite nonabelian groups",
+          "value": "The conjecture gives one spectral energy bound for the commuting graphs of all finite nonabelian groups."
+        },
+        "zh": {
+          "statement": "设 $G$ 为有限非阿贝尔群，$Z(G)$ 为其中心。其交换图 $\\Gamma_c(G)$ 的顶点集为 $V=G\\setminus Z(G)$。两个不同顶点 $x,y$ 相邻当且仅当 $xy=yx$。记 $N(x)$ 为 $x$ 的邻点集，并令 $n=|V|$。\n\n以 $V$ 为指标集定义实对称矩阵 $C$。令 $C_{xx}=0$，且当 $x\\ne y$ 时令 $C_{xy}=|N(x)\\cap N(y)|$。设 $\\lambda_1,\\ldots,\\lambda_n$ 为 $C$ 的全部特征值，按代数重数计入。以 $E_{\\mathrm{CN}}$ 表示共同邻域能量。\n\n猜想断言，对每个这样的 $G$，其交换图的共同邻域能量至多等于同阶完全图 $K_n$ 的共同邻域能量。\n$$\nE_{\\mathrm{CN}}(\\Gamma_c(G))=\\sum_{i=1}^{n}|\\lambda_i|\n\\le E_{\\mathrm{CN}}(K_n)=2(n-1)(n-2).\n$$",
+          "title": "Nath 等人关于有限非阿贝尔群交换图共同邻域能量的猜想二",
+          "value": "该猜想为所有有限非阿贝尔群的交换图给出统一的共同邻域能量上界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Rajat Kanti Nath",
+          "Walaa Nabil Taha Fasfous",
+          "Kinkar Chandra Das",
+          "Yilun Shang"
+        ],
+        "locator": "Section Four, Conjecture Two, printed page eleven",
+        "path": "README.md",
+        "prior_credit": "Nath, Fasfous, Das, and Shang posed the conjecture. Their Lemma One recalls the complete-graph energy computed by Alwardi, Soner, and Gutman. Jannat, Nath, and Das recorded the general edge-count bound. The fixed Trureturing theorem proves the bound for every finite nonabelian group.\nNath、Fasfous、Das 和 Shang 提出猜想。他们在引理一中援引 Alwardi、Soner 和 Gutman 对完全图能量的计算。Jannat、Nath 和 Das 记载了按边数估计的一般上界。Trureturing 的固定版本证明了所有有限非阿贝尔群的上界。",
+        "revision": "52bca4776a48949af493524bdec19b46a408e922",
+        "sha256": "7ae24f35f0a6a01f1b9a0b78624b12648e3793bbc5f74e9ac48abdf434317be2"
+      },
+      "state": "preparing",
+      "target_digest": "8cdeb736180c39e3f2ba8eb015640200aa006bdf307f05fd66400ab9d5aca5ff"
+    }
+  }
 }
