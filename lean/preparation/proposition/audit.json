@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Abelian groups lie outside the stated domain and their empty commuting graphs need no benchmark.",
+      "clause": "finite-nonabelian-domain",
+      "conclusion": "Every group satisfying the antecedent is subject to the stated energy bound.",
+      "definitions": "Two elements whose products differ in opposite orders witness that the group is nonabelian.",
+      "dependencies": "Group structure, finite enumeration and multiplication are the standard Mathlib definitions.",
+      "hypotheses": "The group structure, finiteness and the noncommuting pair give the complete domain of the conjecture.",
+      "nonvacuity": "The symmetric group on three letters is finite and two transpositions sharing a letter fail to commute.",
+      "quantifiers": "The implication ranges over every type equipped with group operations and finite enumeration.",
+      "scope_and_credit": "The article gives the finite nonabelian domain in its abstract and introduction. Its four authors propose the full assertion in Conjecture Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The central identity is excluded. A noncommuting pair ensures that noncentral elements exist.",
+      "clause": "individual-noncentral-vertices",
+      "conclusion": "The resulting vertex set is the complement of the center, as required by the article.",
+      "definitions": "The center comprises the elements commuting with every group element. The subtype carries each individual noncentral element.",
+      "dependencies": "The construction uses the Mathlib group center and the subtype inclusion into the ambient group.",
+      "hypotheses": "The center is defined for every group. Finite enumeration of the group supplies finiteness of the subtype.",
+      "nonvacuity": "The symmetric group on three letters has trivial center and supplies five individual vertices.",
+      "quantifiers": "The subtype ranges over all ambient group elements subject to exclusion from the center.",
+      "scope_and_credit": "The abstract and printed page two specify the noncentral vertices. The pinned proof takes the same subtype.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal endpoints never give an edge. Vertices with empty neighbor sets remain in the graph.",
+      "clause": "commuting-adjacency",
+      "conclusion": "Two distinct vertices are adjacent exactly when their products agree in opposite orders.",
+      "definitions": "The graph predicate requires distinctness and equality of the two products of the ambient group elements.",
+      "dependencies": "Mathlib SimpleGraph supplies the graph interface, and the subtype value map gives the group elements to multiply.",
+      "hypotheses": "The endpoints are noncentral vertices and the graph proof supplies symmetry and looplessness.",
+      "nonvacuity": "The two distinct three cycles of the symmetric group on three letters are noncentral and adjacent.",
+      "quantifiers": "Adjacency is defined for each pair of vertices. Their individual neighbor sets arise by fixing one endpoint.",
+      "scope_and_credit": "The source abstract explicitly requires distinct vertices and commutation. Printed page two uses the same graph.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty intersection has count zero. The diagonal stays zero at vertices of any degree.",
+      "clause": "common-neighborhood-matrix",
+      "conclusion": "Exchanging the two indices preserves the count. Over the reals the Hermitian property is symmetry.",
+      "definitions": "The diagonal is zero. Each off diagonal entry is the real value of the number of common neighbors.",
+      "dependencies": "A finite enumeration, a finite set filter and the natural to real cast supply the entry values.",
+      "hypotheses": "The graph is finite and simple. Looplessness already excludes the endpoints from the common neighbor set.",
+      "nonvacuity": "The formula defines a real matrix for the symmetric group on three letters and also covers empty common neighbor sets.",
+      "quantifiers": "A real matrix entry is assigned to each ordered pair of vertices, splitting on equality of the indices.",
+      "scope_and_credit": "Printed page one specifies zero diagonal and gives adjacency squared minus the degree matrix. In the intervening sentence the degree belongs to the diagonal of squared adjacency.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero eigenvalues contribute zero, repeated eigenvalues retain their multiplicities, and isolated vertices remain in the index type.",
+      "clause": "spectral-energy",
+      "conclusion": "The multiset sum agrees with the absolute spectral sum in the source definition of energy.",
+      "definitions": "The real symmetric matrix is Hermitian. Its eigenvalues form a multiset and energy sums their absolute values.",
+      "dependencies": "The Mathlib Hermitian eigenvalue API supplies the full spectrum and the finite multiset operation sums the absolute values.",
+      "hypotheses": "Finite dimension and the Hermitian property provide the real spectrum. The source allows arbitrary multiplicities.",
+      "nonvacuity": "The spectral sum is defined for each group in the domain, including examples whose common neighborhood matrix is zero.",
+      "quantifiers": "The real eigenvalues are taken over every finite vertex index, preserving repeated values.",
+      "scope_and_credit": "Printed page one defines energy using multiplicities. The pinned proof uses the same spectrum and zero centering in the common neighborhood branch.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The centralizer of a noncentral element is proper and contains the center and that element. Its index is at least two, so at least three elements of the group are noncentral.",
+      "clause": "complete-graph-upper-bound",
+      "conclusion": "The source defines hyperenergetic by a strict greater comparison. Negating that comparison gives this weak upper bound.",
+      "definitions": "The left side is its common neighborhood energy and the right side is the real product from the complete graph computation in Lemma One.",
+      "dependencies": "Printed page two, Lemma One, identifies the numeric benchmark. Lean casts the vertex count to the reals before the two subtractions.",
+      "hypotheses": "Finite nonabelianness is the sole group restriction. The comparison uses the same number of vertices.",
+      "nonvacuity": "The symmetric group on three letters has five noncentral elements and lies in the domain of the benchmark.",
+      "quantifiers": "The bound holds for every finite nonabelian group and uses the number of vertices of that very group graph.",
+      "scope_and_credit": "The article authors propose the full assertion in Section Four, Conjecture Two. Alwardi, Soner, and Gutman supplied the benchmark and the fixed Trureturing declaration proves the all group comparison.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "95fa42ff3a1ebdf8329e715f5db5b5195241fda174c2f93ef20a10688e70fb6b",
+  "repository": "lean4human/L4H-20261212-042710-8CCA-CommutingGraphsSatisfyTheCommonNeighborhoodEnergyBound",
+  "reviewer_operation": "site-review-iue5W45nXFW8I7Agx4lXgACXAWegzsTXp9hdJiAgIJ0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Printed page eleven states Conjecture Two. The abstract and printed page two define the finite nonabelian commuting graph. Printed page one gives the zero diagonal common neighborhood matrix and the absolute spectral sum with multiplicities. Printed page two defines hyperenergetic by a strict comparison and evaluates the complete graph benchmark. These clauses recover the full universal weak inequality in the frozen target. The other two conjectures in the article concern different graph classes.",
+  "source_digest": "7ae24f35f0a6a01f1b9a0b78624b12648e3793bbc5f74e9ac48abdf434317be2",
+  "target_id": "proposition"
+}
