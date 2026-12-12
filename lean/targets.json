@@ -24,6 +24,30 @@
           "value": "该猜想为所有有限非阿贝尔群的交换图给出统一的共同邻域能量上界。"
         }
       },
+      "review": {
+        "boundary_cases": "Equal vertices have no edge and the matrix diagonal is zero. Repeated eigenvalues retain their multiplicities. The finite nonabelian domain gives at least three noncentral vertices.",
+        "correspondence": {
+          "conclusion": "Every such graph has energy at most that of the complete graph with the same vertex count. Lemma One gives the benchmark as twice the product of the vertex count minus one and the vertex count minus two.",
+          "correspondence": "The frozen definitions realize the graph, matrix and spectrum. The universal implication has the same hypotheses and weak inequality as the source conjecture.",
+          "definitions": "The graph uses distinct commuting noncentral elements. The real common neighborhood matrix has zero diagonal and off diagonal common neighbor counts. Energy sums the absolute eigenvalues with multiplicity.",
+          "hypotheses": "The group is finite and contains a pair of elements that do not commute. Lean expresses both conditions explicitly.",
+          "reviewer": "site-review-iue5W45nXFW8I7Agx4lXgACXAWegzsTXp9hdJiAgIJ0",
+          "scope": "The target states all of Conjecture Two. Conjectures One and Three ask independent questions about planar or toroidal graphs and disjoint unions of cliques, respectively.",
+          "source_statement": "Conjecture Two is stated on printed page eleven and inherits the finite nonabelian group domain given in the abstract and introduction."
+        },
+        "dependencies": "The frozen target imports Mathlib. The article provides the complete graph formula in Lemma One. The solution cites the fixed Trureturing theorem and its common neighborhood spectral energy definitions.",
+        "domains": "The group and graph vertex types are finite. The matrix, energy and benchmark are real. The noncentral vertex count is cast to the reals before subtraction.",
+        "evidence": {
+          "audit_sha256": "0022db9d1c39a038af81c80af41e72a41e78103bbc04a445d9712a3e131bf7c0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "95fa42ff3a1ebdf8329e715f5db5b5195241fda174c2f93ef20a10688e70fb6b"
+        },
+        "nonvacuity": "The symmetric group on three letters is finite and nonabelian and its five nonidentity elements are all outside its trivial center.",
+        "preparer": "site-publication-52bca4776a48949af493524bdec19b46a408e922",
+        "reviewer": "site-review-iue5W45nXFW8I7Agx4lXgACXAWegzsTXp9hdJiAgIJ0",
+        "source_sha256": "7ae24f35f0a6a01f1b9a0b78624b12648e3793bbc5f74e9ac48abdf434317be2",
+        "target_digest": "8cdeb736180c39e3f2ba8eb015640200aa006bdf307f05fd66400ab9d5aca5ff"
+      },
       "source": {
         "authors": [
           "Rajat Kanti Nath",
@@ -37,7 +61,7 @@
         "revision": "52bca4776a48949af493524bdec19b46a408e922",
         "sha256": "7ae24f35f0a6a01f1b9a0b78624b12648e3793bbc5f74e9ac48abdf434317be2"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8cdeb736180c39e3f2ba8eb015640200aa006bdf307f05fd66400ab9d5aca5ff"
     }
   }
